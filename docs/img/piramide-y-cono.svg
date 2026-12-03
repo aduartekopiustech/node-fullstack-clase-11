@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-labelledby="title description">
+  <title id="title">Pirámide de testing y antipatrón del cono de helado</title>
+  <desc id="description">En la pirámide predominan los unitarios y hay pocos end-to-end. En el cono invertido predominan los end-to-end y hay pocos unitarios.</desc>
+  <rect width="780" height="300" rx="20" fill="#f1f5f9"/>
+  <path d="M390 64v202" stroke="#cbd5e1" stroke-width="2"/>
+  <g stroke="#fff" stroke-width="3" stroke-linejoin="round">
+    <path d="M210 61 271 146H149Z" fill="#fdbab3"/>
+    <path d="M149 146H271L309 199H111Z" fill="#fbe197"/>
+    <path d="M111 199H309L350 256H70Z" fill="#a8e5cc"/>
+    <path d="M430 73H710L669 130H471Z" fill="#fdbab3"/>
+    <path d="M471 130H669L631 183H509Z" fill="#fbe197"/>
+    <path d="M509 183H631L570 268Z" fill="#a8e5cc"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#17233c" text-anchor="middle" font-size="18">
+    <text x="210" y="36" font-size="22" font-weight="700">Pirámide de testing</text>
+    <text x="570" y="36" font-size="22" font-weight="700">Cono de helado (antipatrón)</text>
+    <text x="210" y="134">E2E</text>
+    <text x="210" y="179">Integración</text>
+    <text x="210" y="234">Unitarios</text>
+    <text x="570" y="108">E2E</text>
+    <text x="570" y="163">Integración</text>
+    <text x="570" y="208">Unitarios</text>
+  </g>
+</svg>
