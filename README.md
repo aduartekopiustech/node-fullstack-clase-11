@@ -18,13 +18,13 @@
 
 ## Objetivos de la clase
 
-| Bloque | Objetivo pedagógico | Entregable en el proyecto |
-| --- | --- | --- |
-| **1–5. Fundamentos y tipos** | Distinguir qué se verifica y cómo se ejecuta una prueba | Clasificar pruebas con ejemplos de la API de turnos |
-| **6–7. Pirámide y cono de helado** | Elegir el nivel de prueba según el riesgo y el costo | Distribuir casos entre unitarios, integración y E2E |
-| **8–10. Tests unitarios** | Reconocer un buen unitario y separar los pasos de AAA | Diseñar casos para una regla del dominio |
-| **11. Jest** | Configurar Jest, escribir pruebas y leer el reporte | Una suite en TypeScript con reporte de cobertura |
-| **12. Tarea 017** | Integrar el entorno de pruebas al proyecto anterior | Jest configurado sin cambiar el build de producción |
+| Bloque                             | Objetivo pedagógico                                     | Entregable en el proyecto                           |
+| ---------------------------------- | ------------------------------------------------------- | --------------------------------------------------- |
+| **1–5. Fundamentos y tipos**       | Distinguir qué se verifica y cómo se ejecuta una prueba | Clasificar pruebas con ejemplos de la API de turnos |
+| **6–7. Pirámide y cono de helado** | Elegir el nivel de prueba según el riesgo y el costo    | Distribuir casos entre unitarios, integración y E2E |
+| **8–10. Tests unitarios**          | Reconocer un buen unitario y separar los pasos de AAA   | Diseñar casos para una regla del dominio            |
+| **11. Jest**                       | Configurar Jest, escribir pruebas y leer el reporte     | Una suite en TypeScript con reporte de cobertura    |
+| **12. Tarea 017**                  | Integrar el entorno de pruebas al proyecto anterior     | Jest configurado sin cambiar el build de producción |
 
 ---
 
@@ -56,7 +56,7 @@
 
 ## 1. Introducción al testing
 
-Una buena arquitectura no compensa un programa que no cumple lo que promete. El libro parte de esa idea al presentar la primera regla de diseño simple de Kent Beck: antes de evaluar qué tan elegante quedó un cambio, necesitamos poder comprobar que el sistema sigue funcionando.
+Una buena arquitectura no compensa un programa que no cumple lo que promete, antes de evaluar qué tan elegante quedó un cambio, necesitamos poder comprobar que el sistema sigue funcionando.
 
 Esto importa cada vez que ampliamos el proyecto. Si cambiás la forma de reservar un turno, no solo querés saber si la funcionalidad nueva anda: también querés saber si lo que ya funcionaba sigue funcionando. Una suite que podés ejecutar en cada cambio te da esa devolución sin repetir a mano todos los escenarios.
 
@@ -66,11 +66,11 @@ Esto importa cada vez que ampliamos el proyecto. Si cambiás la forma de reserva
 
 No todas las pruebas responden la misma pregunta. Para distinguirlas, separá tres decisiones:
 
-| Pregunta | Clasificación | Ejemplo con los turnos |
-| --- | --- | --- |
-| **¿Cómo se ejecuta?** | Manual o automática | Una persona prueba el formulario, o un script envía la solicitud y verifica la respuesta. |
-| **¿Qué verifica?** | Funcional o no funcional | Se rechaza una duración inválida, o la API responde dentro del tiempo acordado bajo carga. |
-| **¿Cuánto del sistema interviene?** | Unitario, integración o sistema/E2E | Una regla aislada, el repositorio con la base de datos, o un flujo por HTTP. |
+| Pregunta                            | Clasificación                       | Ejemplo con los turnos                                                                     |
+| ----------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------ |
+| **¿Cómo se ejecuta?**               | Manual o automática                 | Una persona prueba el formulario, o un script envía la solicitud y verifica la respuesta.  |
+| **¿Qué verifica?**                  | Funcional o no funcional            | Se rechaza una duración inválida, o la API responde dentro del tiempo acordado bajo carga. |
+| **¿Cuánto del sistema interviene?** | Unitario, integración o sistema/E2E | Una regla aislada, el repositorio con la base de datos, o un flujo por HTTP.               |
 
 Las etiquetas se combinan. Un test de la función de duración escrito en Jest es **automático, funcional y unitario** a la vez. Si verificás esa misma regla a mano usando el formulario, sigue siendo funcional, pero ya no es automático ni unitario.
 
@@ -78,21 +78,21 @@ Las etiquetas se combinan. Un test de la función de duración escrito en Jest e
 
 **El testing reúne técnicas para comprobar si un sistema cumple requisitos definidos.** No alcanza con ejecutar una función y mirar qué devuelve: para saber si está bien, necesitás un resultado esperado que surja del requisito, no de copiar lo que hace hoy el código.
 
-| Parte de la prueba | Ejemplo |
-| --- | --- |
-| **Escenario inicial** | La duración debe ser un entero positivo. Usamos `0` minutos para probar el límite inferior. |
-| **Ejecución** | Llamamos a `isValidDuration(0)`. |
-| **Evaluación** | La regla debe devolver `false`. Si devuelve `true`, encontramos una diferencia respecto del requisito. |
+| Parte de la prueba    | Ejemplo                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Escenario inicial** | La duración debe ser un entero positivo. Usamos `0` minutos para probar el límite inferior.            |
+| **Ejecución**         | Llamamos a `isValidDuration(0)`.                                                                       |
+| **Evaluación**        | La regla debe devolver `false`. Si devuelve `true`, encontramos una diferencia respecto del requisito. |
 
 > [!IMPORTANT]
 > Si el test pasa, sabemos que el caso elegido se comportó como esperábamos. No sabemos todavía qué pasa con decimales, números negativos u otros valores. Una prueba puede revelar un error; una suite verde no prueba su ausencia.
 
 ## 4. Test manuales y automáticos
 
-| Forma de ejecución | Cómo funciona | Cuándo conviene |
-| --- | --- | --- |
-| **Manual** | Una persona prepara el escenario, interactúa con el sistema y evalúa lo que observa. | Para explorar un flujo nuevo, notar problemas inesperados o juzgar si un mensaje se entiende. |
-| **Automática** | Un programa prepara los datos, ejecuta el escenario y compara el resultado con lo esperado. | Para repetir verificaciones claras y estables después de cada cambio, sin intervención humana. |
+| Forma de ejecución | Cómo funciona                                                                               | Cuándo conviene                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Manual**         | Una persona prepara el escenario, interactúa con el sistema y evalúa lo que observa.        | Para explorar un flujo nuevo, notar problemas inesperados o juzgar si un mensaje se entiende.  |
+| **Automática**     | Un programa prepara los datos, ejecuta el escenario y compara el resultado con lo esperado. | Para repetir verificaciones claras y estables después de cada cambio, sin intervención humana. |
 
 Una prueba manual también puede seguir pasos reproducibles: «Ingresá `0` minutos, enviá el formulario y comprobá que indique qué valor corregir». Al automatizar, podemos comprobar sin intervención que el formulario rechaza `0`; decidir si el mensaje ayuda a una persona a corregirlo puede requerir observación humana.
 
@@ -106,12 +106,12 @@ Es la diferencia entre **qué debe hacer** el sistema y **bajo qué condiciones 
 
 Verifican un comportamiento observable contra la especificación. Pueden comprobar una regla, que varios componentes interactúen correctamente o que el sistema completo resuelva una operación.
 
-| Tipo | Pregunta que responde | Ejemplo |
-| --- | --- | --- |
-| **Unitario** | ¿La regla funciona por sí sola? | `isValidDuration(0)` devuelve `false`, sin servidor ni base de datos. |
-| **Integración** | ¿Estos componentes funcionan juntos? | El repositorio escribe y lee un turno usando una base de datos de prueba. |
+| Tipo                                  | Pregunta que responde                                          | Ejemplo                                                                      |
+| ------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Unitario**                          | ¿La regla funciona por sí sola?                                | `isValidDuration(0)` devuelve `false`, sin servidor ni base de datos.        |
+| **Integración**                       | ¿Estos componentes funcionan juntos?                           | El repositorio escribe y lee un turno usando una base de datos de prueba.    |
 | **Sistema o extremo a extremo (E2E)** | ¿Puede el usuario completar el recorrido a través del sistema? | Un cliente crea un turno por HTTP y confirma que puede consultarlo por HTTP. |
-| **Regresión** | ¿El cambio rompió un comportamiento que ya funcionaba? | Después de cambiar la validación, volvemos a comprobar que `0` se rechaza. |
+| **Regresión**                         | ¿El cambio rompió un comportamiento que ya funcionaba?         | Después de cambiar la validación, volvemos a comprobar que `0` se rechaza.   |
 
 **Regresión no es un cuarto nivel de la pirámide.** Tanto el unitario de duración como el recorrido completo sirven como pruebas de regresión si los volvés a ejecutar para proteger un comportamiento existente.
 
@@ -119,12 +119,12 @@ Verifican un comportamiento observable contra la especificación. Pueden comprob
 
 Evalúan atributos como rendimiento, disponibilidad, accesibilidad o usabilidad. Para que el resultado sea interpretable, acordá **qué vas a observar, en qué condiciones y qué cuenta como aceptable**.
 
-| Tipo | Ejemplo de comprobación |
-| --- | --- |
-| **Carga** | Observar cómo responde la consulta de turnos con 10, 25 y 50 solicitudes por segundo durante cinco minutos en cada nivel. |
-| **Velocidad** | Con una carga y un entorno definidos, verificar que al menos el 95 % de las consultas responda en 300 ms o menos. |
-| **Usabilidad** | Observar si una persona puede reservar un turno sin asistencia y registrar dónde se confunde o se detiene. |
-| **Accesibilidad** | Comprobar que el flujo de reserva se pueda completar con teclado y que el foco resulte visible. |
+| Tipo              | Ejemplo de comprobación                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Carga**         | Observar cómo responde la consulta de turnos con 10, 25 y 50 solicitudes por segundo durante cinco minutos en cada nivel. |
+| **Velocidad**     | Con una carga y un entorno definidos, verificar que al menos el 95 % de las consultas responda en 300 ms o menos.         |
+| **Usabilidad**    | Observar si una persona puede reservar un turno sin asistencia y registrar dónde se confunde o se detiene.                |
+| **Accesibilidad** | Comprobar que el flujo de reserva se pueda completar con teclado y que el foco resulte visible.                           |
 
 Los valores de rendimiento de la tabla ilustran cómo expresar un criterio: **no son requisitos del proyecto ni metas universales**.
 
@@ -156,14 +156,14 @@ En `isValidDuration`, un caso muestra que `15` minutos son válidos y otro que `
 
 ## 9. Características de los tests unitarios
 
-| Característica | Qué significa en la práctica |
-| --- | --- |
-| **Rápidos** | Podés ejecutarlos con frecuencia sin servidor, red ni base de datos real. |
-| **Aislados** | Cada test prepara su propio estado y puede ejecutarse solo o en otro orden. |
-| **Atómicos** | Cada caso documenta un comportamiento. Puede tener más de una aserción si todas verifican el mismo resultado. |
-| **Deterministas** | Con las mismas condiciones dan el mismo resultado. Si importa la hora, pasala como dato o controlá el reloj. |
+| Característica                     | Qué significa en la práctica                                                                                           |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Rápidos**                        | Podés ejecutarlos con frecuencia sin servidor, red ni base de datos real.                                              |
+| **Aislados**                       | Cada test prepara su propio estado y puede ejecutarse solo o en otro orden.                                            |
+| **Atómicos**                       | Cada caso documenta un comportamiento. Puede tener más de una aserción si todas verifican el mismo resultado.          |
+| **Deterministas**                  | Con las mismas condiciones dan el mismo resultado. Si importa la hora, pasala como dato o controlá el reloj.           |
 | **Fáciles de mantener y extender** | Verifican resultados observables en lugar de depender de detalles internos que pueden cambiar sin alterar el contrato. |
-| **Legibles** | El nombre dice qué debería pasar y en qué condición; `rejects zero minutes` explica más que `test 2`. |
+| **Legibles**                       | El nombre dice qué debería pasar y en qué condición; `rejects zero minutes` explica más que `test 2`.                  |
 
 Una señal de alerta: si un test pasa solo cuando antes corrió otro, ambos comparten un estado que no controlan. La solución es preparar el estado de cada caso, no imponerle un orden a la suite.
 
@@ -190,7 +190,7 @@ Un framework de testing te da un entorno para definir, ejecutar y evaluar prueba
 > [!NOTE]
 > **¿De dónde viene la estructura de un test en Jest?** Jest usó originalmente un ejecutor derivado de **Jasmine 2.0**, que le daba funciones como `describe`, `it` y `beforeEach`. Aunque la sintaxis se parece a la de Mocha, esa semejanza no significa que Jest esté basado en Mocha. Desde [Jest 27](https://jestjs.io/blog/2021/05/25/jest-27), el ejecutor predeterminado es `jest-circus`, que conserva esa forma de escribir pruebas. En la [API de Jest](https://jestjs.io/docs/api#testname-fn-timeout), `it` es un alias de `test`.
 >
-> `describe` agrupa casos y `test` define cada caso. **AAA**, en cambio, organiza lo que escribís *dentro* del caso: no es una regla de Jest ni una sintaxis de Jasmine.
+> `describe` agrupa casos y `test` define cada caso. **AAA**, en cambio, organiza lo que escribís _dentro_ del caso: no es una regla de Jest ni una sintaxis de Jasmine.
 
 ### 11.1 Características
 
@@ -204,8 +204,50 @@ Un framework de testing te da un entorno para definir, ejecutar y evaluar prueba
 Desde la raíz del proyecto de la Tarea 016, instalá las dependencias y generá la configuración:
 
 ```bash
-npm install -D jest@30 @types/jest@30 ts-jest@29.4.15 typescript@6 supertest @types/supertest
+npm init -y
+npm i -D typescript@6 @types/node tsx rimraf
+npx tsc --init
+npm i -D jest@30 @types/jest@30 ts-jest@29.4.15 supertest @types/supertest
 npx create-jest
+
+npm pkg set \
+  type=module \
+  'scripts.dev=tsx watch src/app.ts' \
+  'scripts.typecheck=tsc --noEmit' \
+  'scripts.build=rimraf dist && tsc' \
+  'scripts.start=node dist/app.js'
+
+
+cat > tsconfig.json <<'EOF'
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "strict": true,
+    "noEmitOnError": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node"],
+    "sourceMap": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
+EOF
+
+mkdir -p src
+cat > src/app.ts <<'EOF'
+const firstNumber = 10;
+const secondNumber = 5;
+
+console.log("Result:", firstNumber + secondNumber);
+EOF
+
+npm run dev
 ```
 
 Usamos TypeScript 6 porque esta versión de `ts-jest` todavía no admite TypeScript 7. Supertest queda disponible para probar HTTP; no hace falta importarlo en los unitarios de esta clase.
@@ -261,9 +303,9 @@ import { isValidDuration } from "../../src/domain/appointment.js";
 
 describe("isValidDuration", () => {
   test("accepts a positive integer", () => {
-    const minutes = 15;                       // Arrange
-    const result = isValidDuration(minutes);  // Act
-    expect(result).toBe(true);                 // Assert
+    const minutes = 15; // Arrange
+    const result = isValidDuration(minutes); // Act
+    expect(result).toBe(true); // Assert
   });
 
   test("rejects zero minutes", () => {
@@ -280,14 +322,14 @@ Para ver una regresión, cambiá temporalmente `minutes > 0` por `minutes >= 0`.
 
 ### 11.4 Aserciones
 
-La aserción convierte una expectativa en una comprobación que Jest puede evaluar. En `expect(resultado).toBe(esperado)`, `expect` recibe lo que devolvió el código y `toBe` es el *matcher* que determina cómo compararlo. Si el matcher no se cumple, Jest marca el caso como fallido.
+La aserción convierte una expectativa en una comprobación que Jest puede evaluar. En `expect(resultado).toBe(esperado)`, `expect` recibe lo que devolvió el código y `toBe` es el _matcher_ que determina cómo compararlo. Si el matcher no se cumple, Jest marca el caso como fallido.
 
-| Matcher | Usalo para | Ejemplo |
-| --- | --- | --- |
-| `toBe` | Comparar primitivos o identidad de referencia (`Object.is`) | `expect(result).toBe(true)` |
-| `toEqual` | Comparar el contenido de objetos o arreglos | `expect({ minutes: 15 }).toEqual({ minutes: 15 })` |
-| `toContain` | Verificar que una colección contiene un valor | `expect([15, 30]).toContain(15)` |
-| `toThrow` | Verificar que una función lanza un error | `expect(() => JSON.parse("{")).toThrow(SyntaxError)` |
+| Matcher     | Usalo para                                                  | Ejemplo                                              |
+| ----------- | ----------------------------------------------------------- | ---------------------------------------------------- |
+| `toBe`      | Comparar primitivos o identidad de referencia (`Object.is`) | `expect(result).toBe(true)`                          |
+| `toEqual`   | Comparar el contenido de objetos o arreglos                 | `expect({ minutes: 15 }).toEqual({ minutes: 15 })`   |
+| `toContain` | Verificar que una colección contiene un valor               | `expect([15, 30]).toContain(15)`                     |
+| `toThrow`   | Verificar que una función lanza un error                    | `expect(() => JSON.parse("{")).toThrow(SyntaxError)` |
 
 Dos objetos creados por separado pueden tener las mismas propiedades y no ser la misma referencia. Por eso el ejemplo con `{ minutes: 15 }` usa `toEqual`. También podés negar un matcher con `.not`, pero para una función que promete un booleano, `toBe(false)` expresa mejor el contrato que `not.toBe(true)`: este último también aceptaría `undefined`.
 
@@ -311,14 +353,14 @@ Dentro de un archivo, `describe` agrupa escenarios de una misma unidad o context
 
 ### 11.6 Gestión del estado: before y after
 
-Los *hooks* separan el **setup** (preparación de estado) del **teardown** (limpieza). Imaginá dos pruebas de una agenda en memoria: una agrega un turno y otra comprueba que la agenda recién creada está vacía. Si comparten la misma instancia, el segundo caso puede fallar según el orden. Si cada caso recibe una agenda nueva, desaparece esa dependencia.
+Los _hooks_ separan el **setup** (preparación de estado) del **teardown** (limpieza). Imaginá dos pruebas de una agenda en memoria: una agrega un turno y otra comprueba que la agenda recién creada está vacía. Si comparten la misma instancia, el segundo caso puede fallar según el orden. Si cada caso recibe una agenda nueva, desaparece esa dependencia.
 
-| Hook | Cuándo se ejecuta | Para qué usarlo |
-| --- | --- | --- |
-| `beforeEach` | Antes de cada test del grupo | Crear una agenda nueva para que ningún caso herede datos del anterior. |
-| `afterEach` | Después de cada test del grupo | Restaurar un reloj simulado o limpiar datos temporales que ese caso creó. |
-| `beforeAll` | Una vez, antes de los tests del grupo | Preparar un recurso costoso, como arrancar un servidor para una suite de integración. |
-| `afterAll` | Una vez, al terminar el grupo | Cerrar ese servidor y liberar sus recursos. |
+| Hook         | Cuándo se ejecuta                     | Para qué usarlo                                                                       |
+| ------------ | ------------------------------------- | ------------------------------------------------------------------------------------- |
+| `beforeEach` | Antes de cada test del grupo          | Crear una agenda nueva para que ningún caso herede datos del anterior.                |
+| `afterEach`  | Después de cada test del grupo        | Restaurar un reloj simulado o limpiar datos temporales que ese caso creó.             |
+| `beforeAll`  | Una vez, antes de los tests del grupo | Preparar un recurso costoso, como arrancar un servidor para una suite de integración. |
+| `afterAll`   | Una vez, al terminar el grupo         | Cerrar ese servidor y liberar sus recursos.                                           |
 
 ```text
 beforeAll → [beforeEach → caso 1 → afterEach] → [beforeEach → caso 2 → afterEach] → afterAll
@@ -330,12 +372,12 @@ No uses `beforeAll` para compartir estado mutable que debería empezar de cero e
 
 Ejecutá `npm run test:coverage`. Jest muestra el porcentaje de código que se **ejecutó** durante la suite, con cuatro miradas:
 
-| Columna | Qué cuenta |
-| --- | --- |
-| `% Stmts` | Sentencias ejecutadas. |
+| Columna    | Qué cuenta                                    |
+| ---------- | --------------------------------------------- |
+| `% Stmts`  | Sentencias ejecutadas.                        |
 | `% Branch` | Caminos de las decisiones que se ejercitaron. |
-| `% Funcs` | Funciones que se llamaron al menos una vez. |
-| `% Lines` | Líneas de código que se ejecutaron. |
+| `% Funcs`  | Funciones que se llamaron al menos una vez.   |
+| `% Lines`  | Líneas de código que se ejecutaron.           |
 
 Primero mirá la fila del archivo que estás probando; luego, el total del dominio. Un módulo puede aparecer con `0 %` aunque ningún test lo importe porque configuramos `collectCoverageFrom` para incluirlo. Abrí `coverage/lcov-report/index.html` para ver el detalle; los mapas de fuente permiten ver el TypeScript original.
 
@@ -359,7 +401,7 @@ Primero mirá la fila del archivo que estás probando; luego, el total del domin
 
 ## Referencias
 
-- **Fuente principal:** Software Crafters, [*Clean JavaScript: Aprende a aplicar código limpio, SOLID y Testing*](docs/cleancodejavascript.pdf) (2020).
+- **Fuente principal:** Software Crafters, [_Clean JavaScript: Aprende a aplicar código limpio, SOLID y Testing_](docs/cleancodejavascript.pdf) (2020).
 - Jest: [ECMAScript Modules](https://jestjs.io/docs/ecmascript-modules) · [Using Matchers](https://jestjs.io/docs/using-matchers) · [Setup and Teardown](https://jestjs.io/docs/setup-teardown) · [Configuration](https://jestjs.io/docs/configuration).
 
 ## Mentor
