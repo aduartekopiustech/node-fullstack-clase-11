@@ -255,26 +255,27 @@ Usamos TypeScript 6 porque esta versión de `ts-jest` todavía no admite TypeScr
 **En el asistente**, elegí JavaScript para la configuración y `node` para el entorno. Dejá la cobertura automática desactivada: la vamos a pedir con su propio script. Dejá el `jest.config.mjs` generado así:
 
 ```javascript
-import { createDefaultPreset } from "ts-jest";
+import type { Config } from "jest";
+import { createDefaultEsmPreset } from "ts-jest";
 
-export default {
-  ...createDefaultPreset({
-    tsconfig: {
-      module: "CommonJS",
-      verbatimModuleSyntax: false,
-      types: ["node", "jest"],
-    },
-  }),
-  testEnvironment: "node",
-  moduleNameMapper: { "^(\\.{1,2}/.*)\\.js$": "$1" },
-  collectCoverageFrom: ["src/domain/**/*.ts"],
+const config: Config = {
+  ...createDefaultEsmPreset(),
+  moduleNameMapper: {
+    "^(\\.{1,2}/.*)\\.js$": "$1",
+  },
+  clearMocks: true,
+  collectCoverage: true,
+  collectCoverageFrom: ["src/classes/**/*.ts", "!src/**/*.test.ts"],
+  coverageDirectory: "coverage",
   coverageProvider: "v8",
 };
+
+export default config;
 ```
 
 `ts-jest` transforma a CommonJS **solo para las pruebas**. El mapeo permite que Jest encuentre los `.ts` detrás de los imports relativos con `.js`. El `tsconfig.json` y el build ESM de la Tarea 016 quedan como están.
 
-**En `package.json`**, agregá estos scripts sin borrar los anteriores:
+**En `package.json`**, lo correcto es agregá estos scripts para jest:
 
 ```json
 {
@@ -282,6 +283,12 @@ export default {
   "test:watch": "jest --watch",
   "test:coverage": "jest --coverage"
 }
+```
+
+Pero en esta última versión de Jest para Typescript deberiamos usarla de esta forma
+
+```json
+"test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
 ```
 
 Agregá `coverage/` a `.gitignore`.
